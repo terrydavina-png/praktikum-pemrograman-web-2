@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('foto')->nullable()->after('cover');
         });
 
-        // Isi slug untuk buku yang sudah ada
+   
         $dipakai = [];
         foreach (DB::table('buku')->get() as $b) {
             $slug = Str::slug($b->judul);

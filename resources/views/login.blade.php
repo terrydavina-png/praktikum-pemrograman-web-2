@@ -15,6 +15,13 @@
                 <p class="text-muted mb-0">Silakan login untuk mengelola data buku</p>
             </div>
 
+            @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+            @endif
+
             <div class="card shadow-sm">
                 <div class="card-body p-4">
                     <form method="POST" action="{{ route('login.authenticate') }}">
@@ -42,6 +49,15 @@
 
                         <button type="submit" class="btn btn-primary w-100">Masuk</button>
                     </form>
+
+                    <div class="text-center text-muted small my-3">atau</div>
+
+                    <a href="{{ route('google.redirect') }}"
+                       class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center gap-2">
+                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                             width="20" alt="Google">
+                        Login dengan Google
+                    </a>
                 </div>
             </div>
 

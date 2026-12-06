@@ -21,6 +21,9 @@ class User extends Authenticatable
         'email',
         'password',
         'level',
+        'google_id',
+        'avatar',
+        'email_verified_at',
     ];
 
     /**
@@ -44,5 +47,10 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->level === 'admin';
     }
 }
