@@ -21,7 +21,8 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/buku');
+            $tujuan = Auth::user()->level === 'admin' ? '/buku' : route('buku.list');
+            return redirect()->intended($tujuan);
         }
 
         return back()->withErrors([
